@@ -1,0 +1,1437 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CAFFA - Guide interactif d'assimilation</title>
+  <style>
+    :root{
+      --bg: #f4efe6;
+      --panel: #fffaf2;
+      --panel-2: #f7f1e7;
+      --ink: #18212b;
+      --muted: #5e6570;
+      --line: rgba(24,33,43,.14);
+      --accent: #0f6d73;
+      --accent-2: #c46a3a;
+      --accent-3: #3c5a99;
+      --success: #2f7d4f;
+      --shadow: 0 18px 55px rgba(24,33,43,.10);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --max: 1220px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(15,109,115,.14), transparent 28%),
+        radial-gradient(circle at top right, rgba(196,106,58,.12), transparent 24%),
+        linear-gradient(180deg, #fbf7f0 0%, #f4efe6 45%, #efe7db 100%);
+    }
+    a{ color: inherit; }
+    .wrap{ max-width: var(--max); margin: 0 auto; padding: 24px; }
+    .hero{
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background:
+        linear-gradient(135deg, rgba(15,109,115,.98), rgba(38,71,120,.96)),
+        #10353a;
+      color: #fff;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::after{
+      content:"";
+      position:absolute; inset:auto -80px -90px auto;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.22), transparent 62%);
+      pointer-events:none;
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      font-size: 13px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .hero h1{
+      margin: 14px 0 8px;
+      font-size: clamp(2rem, 3.8vw, 4rem);
+      line-height: 1.02;
+      max-width: 14ch;
+    }
+    .hero p{
+      margin:0;
+      max-width: 72ch;
+      font-size: clamp(.98rem, 1.6vw, 1.02rem);
+      line-height: 1.6;
+      color: rgba(255,255,255,.88);
+    }
+    .hero-grid{
+      margin-top: 22px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-card{
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 18px;
+      padding: 18px;
+      backdrop-filter: blur(10px);
+    }
+    .hero-card h2{
+      margin: 0 0 8px;
+      font-size: 1rem;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.88);
+    }
+    .hero-card ul{
+      margin:0;
+      padding-left: 18px;
+      color: rgba(255,255,255,.95);
+      line-height: 1.55;
+    }
+    .chips{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top: 16px;
+    }
+    .chip{
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: rgba(255,255,255,.55);
+      color: var(--ink);
+      font-size: .92rem;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      user-select: none;
+    }
+    .chip:hover{ transform: translateY(-1px); border-color: rgba(15,109,115,.34); }
+    .chip.active{
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .layout{
+      display:grid;
+      grid-template-columns: 280px 1fr;
+      gap: 18px;
+      margin-top: 20px;
+      align-items:start;
+    }
+    .sidebar{
+      position: sticky;
+      top: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,250,242,.82);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .sidebar h2{
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+    .nav{
+      display:grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .nav a{
+      text-decoration:none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: rgba(255,255,255,.7);
+      color: var(--ink);
+      font-size: .95rem;
+    }
+    .nav a:hover{ border-color: rgba(15,109,115,.26); }
+    .search{
+      display:grid;
+      gap:8px;
+      margin-top: 10px;
+    }
+    .search input{
+      width:100%;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius: 12px;
+      padding: 12px 12px;
+      font: inherit;
+      color: var(--ink);
+      outline:none;
+    }
+    .search input:focus{ border-color: rgba(15,109,115,.42); box-shadow: 0 0 0 4px rgba(15,109,115,.08); }
+    .sidebar .meta{
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.55;
+    }
+    .content{
+      display:grid;
+      gap: 16px;
+    }
+    .section{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,250,242,.78);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .section-header{
+      padding: 18px 18px 14px;
+      display:flex;
+      gap: 14px;
+      align-items:flex-start;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.64), rgba(255,255,255,.42));
+      cursor: pointer;
+    }
+    .section-header:hover{ background: linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.52)); }
+    .section-header h2{
+      margin:0;
+      font-size: clamp(1.02rem, 2.4vw, 1.18rem);
+      line-height:1.25;
+    }
+    .section-header p{
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .section-tag{
+      align-self: flex-start;
+      background: rgba(15,109,115,.10);
+      color: var(--accent);
+      border: 1px solid rgba(15,109,115,.16);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: .82rem;
+      white-space: nowrap;
+    }
+    .section-body{
+      padding: 18px;
+      display:grid;
+      gap: 14px;
+    }
+    .section-header::after{
+      content: "Ouvrir";
+      display: none;
+      align-self: center;
+      font-size: .78rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(15,109,115,.16);
+      background: rgba(15,109,115,.07);
+      border-radius: 999px;
+      padding: 6px 10px;
+      white-space: nowrap;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+    }
+    .grid.three{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .card{
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.76);
+      padding: 14px;
+      line-height: 1.58;
+    }
+    .card h3{
+      margin: 0 0 8px;
+      font-size: clamp(.95rem, 2vw, 1rem);
+    }
+    .card ul{
+      margin: 0;
+      padding-left: 18px;
+    }
+    .card li{ margin: 4px 0; }
+    .doc{
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      padding: 14px;
+    }
+    .doc-head{
+      display:flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items:flex-start;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .doc-head h3{
+      margin:0;
+      font-size: clamp(.96rem, 2vw, 1.02rem);
+    }
+    .doc-head .source{
+      font-size: .84rem;
+      color: var(--muted);
+    }
+    .doc p{ margin: 8px 0; line-height: 1.6; }
+    .doc ul{ margin: 8px 0 0; padding-left: 18px; }
+    .doc li{ margin: 5px 0; }
+    details{
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.82);
+      overflow:hidden;
+    }
+    details summary{
+      list-style:none;
+      cursor:pointer;
+      padding: 14px 16px;
+      font-weight: 700;
+      font-size: clamp(.95rem, 2vw, 1rem);
+    }
+    details summary::-webkit-details-marker{ display:none; }
+    details .details-body{ padding: 0 16px 14px; color: var(--ink); line-height: 1.6; }
+    .quiz-item{ margin-bottom: 10px; }
+    .quiz-item summary{ font-weight: 700; line-height: 1.45; }
+    .quiz-item .answer{
+      display:block;
+      padding: 0 16px 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .note{
+      border-left: 4px solid var(--accent-2);
+      padding: 12px 14px;
+      background: rgba(196,106,58,.08);
+      border-radius: 0 14px 14px 0;
+      color: var(--ink);
+    }
+    .prompt{
+      display:grid;
+      gap: 10px;
+    }
+    .prompt button{
+      appearance:none;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #fff, #f6efe6);
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-align:left;
+      font: inherit;
+      color: var(--ink);
+      cursor:pointer;
+    }
+    .prompt button:hover{ border-color: rgba(15,109,115,.28); }
+    .answer{
+      display:none;
+      margin-top: 10px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .answer.show{ display:block; }
+    .tool-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+    }
+    .tool{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background:#fff;
+      color:var(--ink);
+      cursor:pointer;
+      font: inherit;
+    }
+    .tool.primary{
+      background: linear-gradient(135deg, var(--accent), #15626a);
+      color:#fff;
+      border-color: transparent;
+    }
+    .mode-banner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background: rgba(255,255,255,.72);
+      padding: 14px 16px;
+    }
+    .mode-banner strong{
+      display:block;
+      margin-bottom: 4px;
+    }
+    .mode-banner p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.5;
+    }
+    .rapid-mode .section:not(.rapid-focus),
+    .rapid-mode .doc:not(.rapid-focus){
+      display:none;
+    }
+    .rapid-mode .rapid-focus{
+      display:block;
+    }
+    .progress{
+      height: 12px;
+      background: rgba(24,33,43,.08);
+      border-radius: 999px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      margin-top: 10px;
+    }
+    .progress > div{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--accent), #39a0a6);
+      border-radius: inherit;
+      transition: width .2s ease;
+    }
+    .footer{
+      color: var(--muted);
+      margin: 24px 0 12px;
+      font-size: .95rem;
+      line-height: 1.6;
+    }
+    .hidden{ display:none !important; }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      border-radius:999px;
+      padding: 6px 10px;
+      background: rgba(60,90,153,.08);
+      color: var(--accent-3);
+      border: 1px solid rgba(60,90,153,.16);
+      font-size: .84rem;
+    }
+    .timeline{
+      display:grid;
+      gap: 14px;
+    }
+    .timeline-item{
+      display:grid;
+      grid-template-columns: 54px 1fr;
+      gap: 14px;
+      align-items:start;
+    }
+    .timeline-dot{
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display:grid;
+      place-items:center;
+      background: linear-gradient(135deg, var(--accent), #2a8f94);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 10px 24px rgba(15,109,115,.18);
+    }
+    .timeline-card{
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.78);
+      padding: 14px 16px;
+      line-height: 1.6;
+    }
+    .timeline-card h3{
+      margin:0 0 6px;
+      font-size: clamp(.95rem, 2vw, 1rem);
+    }
+    .timeline-card p{
+      margin:0 0 10px;
+      color: var(--muted);
+    }
+    @media (max-width: 980px){
+      .layout{ grid-template-columns: 1fr; }
+      .sidebar{ position: static; }
+      .hero-grid{ grid-template-columns: 1fr; }
+      .grid, .grid.three{ grid-template-columns: 1fr; }
+      .timeline-item{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px){
+      body{ font-size: 15px; }
+      .wrap{ padding: 14px; }
+      .hero{ padding: 20px; border-radius: 24px; }
+      .hero h1{
+        font-size: clamp(1.7rem, 8vw, 2.4rem);
+        max-width: 12ch;
+      }
+      .hero p{
+        font-size: clamp(.92rem, 3.6vw, 1rem);
+      }
+      .sidebar{
+        padding: 14px;
+      }
+      .nav a,
+      .chip,
+      .tool,
+      .badge{
+        font-size: .88rem;
+      }
+      .section-header p,
+      .card,
+      .doc p,
+      .timeline-card p,
+      .footer,
+      .sidebar .meta{
+        font-size: .94rem;
+      }
+      .section-body{
+        padding: 14px;
+      }
+      .section-header{
+        padding: 14px;
+      }
+      .section-header::after{
+        display: inline-flex;
+      }
+      .section-body{
+        padding-top: 0;
+      }
+      .section.mobile-collapsed .section-body{
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">CAFFA • résumé exhaustif + parcours guidé andragogique</div>
+      <h1>Te préparer au CAFFA sans rester au niveau du résumé</h1>
+      <p>
+        Ce site rassemble les documents du corpus CAFFA, les remet en perspective, et les transforme en guide de révision.
+        L’idée est de t’aider à passer d’une lecture documentaire à une appropriation de métier: comprendre ce qu’on attend d’un
+        formateur, ce qu’il doit savoir faire, et comment l’expliquer à l’oral.
+      </p>
+      <div class="hero-grid">
+        <div class="hero-card">
+          <h2>Idée directrice pour toi</h2>
+          <ul>
+            <li>Un formateur ne répond pas seulement à des besoins supposés, il problématise des situations.</li>
+            <li>Le cœur du métier est l’articulation entre prescrit, réel, traces d’activité et développement professionnel.</li>
+            <li>Les outils les plus utiles sont ceux qui permettent de lire, discuter et transformer le travail réel.</li>
+          </ul>
+        </div>
+        <div class="hero-card">
+          <h2>Mode d’emploi de révision</h2>
+          <ul>
+            <li>Commence par la frise pour voir la logique d’ensemble.</li>
+            <li>Ensuite, lis les documents par blocs thématiques.</li>
+            <li>Teste-toi avec les questions de révision en bas de page.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="chips" id="filters">
+        <div class="chip active" data-filter="all">Tout</div>
+        <div class="chip" data-filter="cadre">Cadre CAFFA</div>
+        <div class="chip" data-filter="conception">Conception</div>
+        <div class="chip" data-filter="outils">Outils de formation</div>
+        <div class="chip" data-filter="terrain">Terrain / tutorat</div>
+        <div class="chip" data-filter="theorie">Fondements théoriques</div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <h2>Navigation</h2>
+        <nav class="nav">
+          <a href="#synthese">Synthèse générale</a>
+          <a href="#frise">Frise CAFFA</a>
+          <a href="#mode-rapide">Mode rapide</a>
+          <a href="#documents">Documents</a>
+          <a href="#outils">Boîte à outils</a>
+          <a href="#revise">Révision active</a>
+          <a href="#sources">Sources</a>
+        </nav>
+        <div class="search">
+          <label for="searchBox"><strong>Recherche rapide</strong></label>
+          <input id="searchBox" type="search" placeholder="Ex. vidéo, mémoire, référentiel, besoin..." />
+        </div>
+        <div class="meta">
+          <div class="badge">Progression de lecture</div>
+          <div class="progress" aria-label="progression"><div id="progressBar"></div></div>
+          <div id="progressLabel">0 / 12 sections marquées comme relues</div>
+          <div style="margin-top:10px">
+            Coche une section comme relue pour suivre ton avancée. Les états restent en mémoire dans le navigateur.
+          </div>
+          <div class="tool-row" style="margin-top:12px">
+            <button class="tool primary" id="toggleRapidMode">Activer le mode rapide</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="section rapid-focus" id="synthese" data-mobile-open="true">
+          <div class="section-header" data-toggle-section>
+            <div>
+              <h2>Synthèse générale</h2>
+              <p>
+                Tous les documents convergent vers une même thèse: la formation efficace ne consiste pas à empiler des contenus,
+                mais à faire travailler des professionnels sur des problèmes réels, avec des traces, des cadres d’analyse et des
+                allers-retours entre essai, observation, interprétation et ajustement.
+              </p>
+            </div>
+            <div class="section-tag">À retenir d’entrée</div>
+          </div>
+          <div class="section-body">
+            <div class="grid three">
+              <div class="card">
+                <h3>Ce que tu dois garder en tête</h3>
+                <ul>
+                  <li>Lire le réel de la classe et du métier.</li>
+                  <li>Travailler le prescrit sans s’y limiter.</li>
+                  <li>Partager des références utiles, pas décoratives.</li>
+                  <li>Proposer des outils, puis accompagner leur mise à la main.</li>
+                  <li>Installer la durée, la confiance et la réflexivité.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Ce qu’il faut éviter de confondre</h3>
+                <ul>
+                  <li>Réduire la formation à la recette.</li>
+                  <li>Confondre besoins, problèmes et tâches.</li>
+                  <li>Faire comme si le formateur et le formé étaient à égalité.</li>
+                  <li>Oublier les contraintes institutionnelles, éthiques et matérielles.</li>
+                  <li>Transformer la formation en jugement de la personne.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Concepts pivots à savoir expliquer</h3>
+                <ul>
+                  <li>Prescrit / réel / réalisé.</li>
+                  <li>Utilité / utilisabilité / acceptabilité.</li>
+                  <li>Compromis opératoires.</li>
+                  <li>Controverse professionnelle.</li>
+                  <li>Secondarisation, implicite, malentendu.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section rapid-focus" id="frise" data-mobile-open="true">
+          <div class="section-header" data-toggle-section>
+            <div>
+              <h2>Frise CAFFA</h2>
+              <p>
+                Une lecture chronologique pour comprendre l’enchaînement logique du parcours: d’abord te situer, ensuite problématiser,
+                puis concevoir, accompagner et enfin défendre ton positionnement à l’écrit et à l’oral.
+              </p>
+            </div>
+            <div class="section-tag">Parcours de maîtrise</div>
+          </div>
+          <div class="section-body">
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot">1</div>
+                <div class="timeline-card">
+                  <h3>Se situer dans le métier de formateur</h3>
+                  <p>Comprendre la différence entre faire classe et former des adultes, identifier tes expériences de tutorat, tes légitimités, et le cadre institutionnel.</p>
+                  <div class="badge">Objectif: clarifier ta posture</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot">2</div>
+                <div class="timeline-card">
+                  <h3>Passer du besoin au problème</h3>
+                  <p>Au lieu de demander ce que les gens veulent, apprendre à formuler ce qui fait difficulté dans les situations réelles de travail.</p>
+                  <div class="badge">Objectif: problématiser</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot">3</div>
+                <div class="timeline-card">
+                  <h3>Lire le réel avec des traces</h3>
+                  <p>Mobiliser vidéo, photo, audio, verbatim, entretien d’autoconfrontation et analyse de situation pour objectiver le travail réel.</p>
+                  <div class="badge">Objectif: analyser</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot">4</div>
+                <div class="timeline-card">
+                  <h3>Concevoir un dispositif de formation</h3>
+                  <p>Déterminer les buts, les tâches, les ressources, les modalités hybrides et les passages à risque en fonction des publics et de la commande.</p>
+                  <div class="badge">Objectif: construire</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot">5</div>
+                <div class="timeline-card">
+                  <h3>Accompagner sans prescrire à l’excès</h3>
+                  <p>Tenir la tension entre soutenir, outiller, évaluer et laisser de l’autonomie pour que le formé se transforme réellement.</p>
+                  <div class="badge">Objectif: ajuster la posture</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot">6</div>
+                <div class="timeline-card">
+                  <h3>Préparer l’oral et le mémoire</h3>
+                  <p>Montrer un cheminement réflexif, articuler références théoriques et pratique, et être capable de défendre des choix et des limites avec clarté.</p>
+                  <div class="badge">Objectif: convaincre avec rigueur</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section rapid-focus" id="mode-rapide" data-mobile-open="true">
+          <div class="section-header" data-toggle-section>
+            <div>
+              <h2>Mode rapide CAFFA</h2>
+              <p>
+                Une version condensée pour réviser vite. Elle ne remplace pas le site complet: elle sert à revoir l’essentiel avant un oral
+                ou une session courte.
+              </p>
+            </div>
+            <div class="section-tag">Lecture rapide</div>
+          </div>
+          <div class="section-body">
+            <div class="mode-banner">
+              <div>
+                <strong>Ce mode te donne l’essentiel</strong>
+                <p>Tu gardes le site complet. Ici, tu vas droit aux repères à restituer et aux pièges à éviter.</p>
+              </div>
+              <button class="tool primary" id="exitRapidMode">Quitter le mode rapide</button>
+            </div>
+            <div class="grid three">
+              <div class="card">
+                <h3>À dire au CAFFA</h3>
+                <ul>
+                  <li>Je pars d’un problème professionnel réel.</li>
+                  <li>Je relie le prescrit, le réel et les traces.</li>
+                  <li>Je conçois une formation avec des objectifs, des tâches et des supports.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>À montrer</h3>
+                <ul>
+                  <li>Une posture réflexive et une capacité de distance.</li>
+                  <li>Une expérience de tutorat, d’accompagnement ou d’animation.</li>
+                  <li>Une capacité à justifier tes choix avec des références théoriques.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>À éviter</h3>
+                <ul>
+                  <li>Les besoins supposés pris pour des évidences.</li>
+                  <li>Le mémoire purement descriptif.</li>
+                  <li>L’exposé lu mot à mot ou trop scolaire.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="note">
+              Mots-clés à savoir mobiliser: prescrit, réel, réalisé, problématisation, compromis opératoire, utilité, utilisabilité,
+              acceptabilité, controverse professionnelle, accompagnement dans la durée.
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="documents">
+          <div class="section-header" data-toggle-section>
+            <div>
+              <h2>Documents résumés</h2>
+              <p>Chaque bloc ci-dessous reprend les apports essentiels du corpus, avec le niveau de détail utile pour une révision sérieuse.</p>
+            </div>
+            <div class="section-tag">Corpus CAFFA</div>
+          </div>
+          <div class="section-body" id="docContainer">
+            <article class="doc doc-item" data-tags="cadre terrain theorie">
+              <div class="doc-head">
+                <div>
+                  <h3>1. Rapport du jury académique CAFFA 2025</h3>
+                  <div class="source">Source: <code>caffa-session-2025-47401-1_3lj99jior98.pdf</code></div>
+                </div>
+                <label class="badge"><input type="checkbox" class="read-check" data-read-id="doc1" /> relu</label>
+              </div>
+                <p>
+                  Le rapport rappelle que le CAFFA vise à constituer un vivier de formateurs pour l’académie, à la fois experts disciplinaires
+                  et capables de répondre à des demandes transversales via l’EAFC. Pour toi, l’enjeu est de montrer une posture double:
+                  expertise et adaptabilité.
+                </p>
+              <div class="grid">
+                <div class="card">
+                  <h3>Chiffres et organisation</h3>
+                  <ul>
+                    <li>Admissibilité 2025: 18 rapports déposés, 18 présents à l’oral, 14 admissibles.</li>
+                    <li>Admission 2025: 13 inscrits, 13 présents aux deux épreuves, 9 admis.</li>
+                    <li>Les deux épreuves d’admission: pratique professionnelle et mémoire professionnel.</li>
+                    <li>Le numérique peut soutenir l’exposé, mais seulement s’il apporte une vraie plus-value.</li>
+                  </ul>
+                </div>
+                <div class="card">
+                  <h3>Ce que le jury attend</h3>
+                  <ul>
+                    <li>Un rapport d’activité de 5 pages hors annexes, centré sur un parcours significatif.</li>
+                    <li>Une soutenance capable de mettre à distance son propre travail, pas une simple lecture.</li>
+                    <li>Des hypothèses vraiment problématisées dans le mémoire.</li>
+                    <li>Une posture réflexive, une capacité au dialogue et à la controverse.</li>
+                    <li>Un double ancrage disciplinaire et transversal.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="note">
+                Points critiques récurrents: annexes trop abondantes ou peu reliées au projet, mémoire trop descriptif, hypothèses non opératoires,
+                références théoriques citées mais peu investies, exposé lu mot à mot, ou utilisation inadaptée de l’IA.
+              </div>
+            </article>
+
+            <article class="doc doc-item" data-tags="cadre theorie">
+              <div class="doc-head">
+                <div>
+                  <h3>2. Référentiel de compétences du formateur</h3>
+                  <div class="source">Source: <code>reifeirentiel-compeitences-du-formateur_3eb8wl9n85y.pdf</code></div>
+                </div>
+                <label class="badge"><input type="checkbox" class="read-check" data-read-id="doc2" /> relu</label>
+              </div>
+              <p>
+                Le référentiel est construit à partir des travaux de la Dgesco, de l’IFÉ et de l’université d’été « former les formateurs ».
+                Il place l’éthique au centre: respect de la personne en formation, et éthique de la commande.
+              </p>
+              <div class="grid">
+                <div class="card">
+                  <h3>Les 4 domaines</h3>
+                  <ul>
+                    <li>Penser, concevoir, élaborer.</li>
+                    <li>Mettre en œuvre, animer.</li>
+                    <li>Accompagner l’individu et le collectif.</li>
+                    <li>Observer, analyser, évaluer.</li>
+                  </ul>
+                </div>
+                <div class="card">
+                  <h3>Ce que cela implique</h3>
+                  <ul>
+                    <li>Analyser la commande et les besoins sans les confondre.</li>
+                    <li>Concevoir des scénarios, y compris hybrides ou à distance.</li>
+                    <li>Installer un cadre bienveillant et sécurisant.</li>
+                    <li>Suivre les expérimentations et les impacts sur les apprentissages.</li>
+                    <li>Pratiquer l’autoévaluation et l’analyse entre pairs.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="doc doc-item" data-tags="conception theorie">
+              <div class="doc-head">
+                <div>
+                  <h3>3. Concevoir des formations pour aider les enseignants à faire réussir tous les élèves</h3>
+                  <div class="source">Source: <code>concevoir-des-formations-v7_compressed_29jwb1ampok.pdf</code></div>
+                </div>
+                <label class="badge"><input type="checkbox" class="read-check" data-read-id="doc3" /> relu</label>
+              </div>
+              <p>
+                Ce livret du centre Alain-Savary définit la formation continue comme un espace pour comprendre les difficultés ordinaires
+                d’apprentissage des élèves et les problèmes ordinaires d’enseignement. Il distingue trois fonctions de la formation:
+                observatoire, conservatoire et laboratoire.
+              </p>
+              <div class="grid">
+                <div class="card">
+                  <h3>5 directions pour la formation</h3>
+                  <ul>
+                    <li>Lire ensemble le réel.</li>
+                    <li>Faire connaître le prescrit.</li>
+                    <li>Partager des références.</li>
+                    <li>Oser les outils.</li>
+                    <li>Accompagner dans la durée.</li>
+                  </ul>
+                </div>
+                <div class="card">
+                  <h3>Critères de conception</h3>
+                  <ul>
+                    <li>Utilité: répondre à un problème réel.</li>
+                    <li>Utilisabilité: permettre l’action attendue.</li>
+                    <li>Acceptabilité: rester compatible avec les valeurs et contraintes du public.</li>
+                    <li>Les formateurs doivent arbitrer entre commande, contexte, ressources et durée.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="note">
+                Le livret insiste sur la « controverse de métier »: pour progresser, un collectif doit pouvoir expliciter ses manières de faire,
+                comparer les gains et les risques, et travailler les dilemmes plutôt que chercher une norme unique.
+              </div>
+            </article>
+
+            <article class="doc doc-item" data-tags="theorie">
+              <div class="doc-head">
+                <div>
+                  <h3>4. Le mythe de la négociation des besoins</h3>
+                  <div class="source">Source: <code>dial33_mythe_negociation_besoins_charlot_ej0aidqwo3q.pdf</code> + infographie <code>le-mythe-de-la-nagociation-des-besoins--_h5gyke9dgpg.pdf</code></div>
+                </div>
+                <label class="badge"><input type="checkbox" class="read-check" data-read-id="doc4" /> relu</label>
+              </div>
+              <p>
+                Bernard Charlot démonte l’idée selon laquelle la formation efficace commencerait par une négociation préalable des besoins.
+                Le texte montre que le « besoin » n’est pas un objet simple, explicite et déjà là: il se construit dans le travail de formation
+                lui-même.
+              </p>
+              <div class="grid">
+                <div class="card">
+                  <h3>Thèse centrale</h3>
+                  <ul>
+                    <li>La négociation des besoins repose sur des mythes: égalité formateur/formé, besoin déjà explicite, neutralité de la formation.</li>
+                    <li>En réalité, le formateur dispose d’un pouvoir de cadrage et le groupe est rarement dans une situation symétrique.</li>
+                    <li>Le stage n’exprime pas seulement un besoin: il en produit aussi.</li>
+                  </ul>
+                </div>
+                <div class="card">
+                  <h3>Alternative proposée</h3>
+                  <ul>
+                    <li>Problématiser les situations plutôt que demander des besoins.</li>
+                    <li>Partir du vécu, le faire dire, puis le transformer en problèmes de formation.</li>
+                    <li>Accepter que le formateur ne connaisse pas toujours la réponse d’emblée.</li>
+                    <li>Ne pas culpabiliser les formés ni réduire la réalité à une simple affaire pédagogique.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="doc doc-item" data-tags="terrain cadre">
+              <div class="doc-head">
+                <div>
+                  <h3>5. Devenir formateur - J1, J2, J3</h3>
+                  <div class="source">Sources: <code>diapo-caffa-devenir-temps-1_compressed_yp8ebwyavv.pdf</code>, <code>j2-grpe-nord_est-devenir-formateur_compressed_q9ylp2aqoip.pdf</code>, <code>j3-devenir-formateur-groupe-nord-est_compressed_3ys03u78nhs.pdf</code></div>
+                </div>
+                <label class="badge"><input type="checkbox" class="read-check" data-read-id="doc5" /> relu</label>
+              </div>
+                <p>
+                Ces supports structurent un parcours de formation de formateurs autour du passage d’une posture d’enseignant à une posture
+                de formateur, puis d’un formateur débutant à un formateur capable de travailler en réseau, en hybridation et avec le réel du métier.
+              </p>
+              <div class="grid">
+                <div class="card">
+                  <h3>J1: se situer dans le métier</h3>
+                  <ul>
+                    <li>Cartographier ses expériences de formation, tutorat, accompagnement, intervention collective.</li>
+                    <li>Découvrir que « formateur » n’est pas une appellation unique ni un rôle naturel.</li>
+                    <li>Identifier les institutions, les statuts et les espaces de formation.</li>
+                    <li>Comprendre que faire classe et former des adultes mobilisent des compétences différentes.</li>
+                  </ul>
+                </div>
+                <div class="card">
+                  <h3>J2: les dilemmes du formateur</h3>
+                  <ul>
+                    <li>Analyser un entretien-conseil filmé.</li>
+                    <li>Travailler le visible et l’invisible de l’activité.</li>
+                    <li>Identifier les tensions: outil ou analyse, besoin ou problème, prescrit ou réel, cadre ou liberté.</li>
+                    <li>Comprendre les compromis opératoires et les risques pour le formateur comme pour le formé.</li>
+                  </ul>
+                </div>
+                <div class="card">
+                  <h3>J3: former un groupe</h3>
+                  <ul>
+                    <li>Penser la formation à plusieurs échelles: national, académique, local, communauté apprenante.</li>
+                    <li>Éviter l’interincompréhension entre pilotes, formateurs, enseignants et élèves.</li>
+                    <li>Travailler à partir d’un problème professionnel construit collectivement.</li>
+                    <li>Mobiliser les directions de formation: connaître le prescrit, partager les savoirs, partager le métier, ramener le réel.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="doc doc-item" data-tags="terrain outils">
+              <div class="doc-head">
+                <div>
+                  <h3>6. Analyser collectivement un entretien-conseil</h3>
+                  <div class="source">Sources: <code>analyser-collectivement-dentretien_1tlvktj9ry5.docx</code> et versions PDF</div>
+                </div>
+                <label class="badge"><input type="checkbox" class="read-check" data-read-id="doc6" /> relu</label>
+              </div>
+              <p>
+                La fiche propose un protocole simple pour analyser une trace d’entretien conseil en cinq temps.
+                C’est un outil de décentration: on ne juge pas la personne, on décrit, interprète, puis on discute des compromis.
+              </p>
+              <div class="grid">
+                <div class="card">
+                  <h3>Les 5 étapes</h3>
+                  <ul>
+                    <li>Décrire les faits observés le plus précisément possible.</li>
+                    <li>Interpréter les comportements du formateur.</li>
+                    <li>Écouter l’autoconfrontation et repérer tensions et dilemmes.</li>
+                    <li>Identifier ce que le compromis apporte et ce qu’il coûte.</li>
+                    <li>Rechercher les alternatives possibles et leurs gains/risques.</li>
+                  </ul>
+                </div>
+                <div class="card">
+                  <h3>Intérêt méthodologique</h3>
+                  <ul>
+                    <li>Faire passer d’une lecture impressionniste à une lecture structurée.</li>
+                    <li>Rendre visibles les dilemmes professionnels.</li>
+                    <li>Préparer l’analyse de pratique, le tutorat et le mémoire.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="doc doc-item" data-tags="terrain outils">
+              <div class="doc-head">
+                <div>
+                  <h3>7. Questionnaire tuteur: difficultés rencontrées</h3>
+                  <div class="source">Source: <code>reiponses-questionnaire-tuteur-pdf_xn1xcky74z.pdf</code></div>
+                </div>
+                <label class="badge"><input type="checkbox" class="read-check" data-read-id="doc7" /> relu</label>
+              </div>
+              <p>
+                Le questionnaire fait apparaître une difficulté majeure du tutorat: tenir ensemble accompagnement, évaluation, temps disponible,
+                cadre institutionnel et ajustement au terrain, sans reproduire son propre modèle.
+              </p>
+              <div class="grid">
+                <div class="card">
+                  <h3>Difficultés récurrentes</h3>
+                  <ul>
+                    <li>Se faire comprendre et trouver du temps d’échange.</li>
+                    <li>Rendre des comptes à l’institution.</li>
+                    <li>Évaluer sans déstabiliser.</li>
+                    <li>Accompagner sans imposer son propre style.</li>
+                    <li>Gérer les fragilités, les réticences et les tensions théorie/terrain.</li>
+                  </ul>
+                </div>
+                <div class="card">
+                  <h3>Lecture CAFFA</h3>
+                  <ul>
+                    <li>Le tuteur n’est ni psychologue ni supérieur hiérarchique au sens strict.</li>
+                    <li>Le métier demande empathie, distance, discernement et sens des priorités.</li>
+                    <li>Le gap entre INSPE et terrain doit être travaillé, pas nié.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="doc doc-item" data-tags="terrain outils">
+              <div class="doc-head">
+                <div>
+                  <h3>8. Verbatim d’entretien Claire / Béatrice</h3>
+                  <div class="source">Source: <code>verbatim-entretien-claire-et-beiatrice_1b4z9jopaj5.pdf</code></div>
+                </div>
+                <label class="badge"><input type="checkbox" class="read-check" data-read-id="doc8" /> relu</label>
+              </div>
+              <p>
+                Le verbatim montre une tutrice qui conseille de ritualiser, rythmer, cadrer et modéliser un moment de répétition chorale.
+                Elle s’appuie sur sa propre gestuelle, donne un modèle, puis propose une progression par routines.
+              </p>
+              <div class="grid">
+                <div class="card">
+                  <h3>Ce que l’on observe</h3>
+                  <ul>
+                    <li>Langage directif, très incarné, beaucoup de démonstration.</li>
+                    <li>Conseils pour prévenir, annoncer les consignes et ritualiser les transitions.</li>
+                    <li>Rythme de classe, orchestration de la prise de parole, choix des élèves modèles.</li>
+                  </ul>
+                </div>
+                <div class="card">
+                  <h3>Tension professionnelle</h3>
+                  <ul>
+                    <li>Aider sans faire à la place.</li>
+                    <li>Transmettre un modèle sans bloquer l’appropriation.</li>
+                    <li>Faire progresser le stagiaire tout en gardant le contrôle du groupe.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="doc doc-item" data-tags="outils theorie">
+              <div class="doc-head">
+                <div>
+                  <h3>9. Vidéo, photo, audio: ramener le réel</h3>
+                  <div class="source">Sources: <code>concevoir-des-formations-v7_compressed_29jwb1ampok.pdf</code> et <code>prise-de-vue...</code></div>
+                </div>
+                <label class="badge"><input type="checkbox" class="read-check" data-read-id="doc9" /> relu</label>
+              </div>
+              <div class="grid">
+                <div class="card">
+                  <h3>Vidéo</h3>
+                  <ul>
+                    <li>Permet d’observer le réel sans mettre immédiatement le formé en danger.</li>
+                    <li>Fonctionne selon plusieurs modèles: behavioriste, cognitiviste, théories de l’activité, actions encouragées.</li>
+                    <li>Les tâches utiles: décrire, interpréter, repérer les dilemmes, chercher les alternatives.</li>
+                    <li>Quatre usages typiques: autoconfrontation, autoconfrontation croisée, alloconfrontation, alloconfrontation collective.</li>
+                  </ul>
+                </div>
+                <div class="card">
+                  <h3>Photo et audio</h3>
+                  <ul>
+                    <li>La photo est plus légère, moins intrusive, très utile pour l’entretien-conseil.</li>
+                    <li>L’audio permet de travailler les interactions verbales, les tour de parole, les implicites et les malentendus.</li>
+                    <li>La transcription est indispensable pour étudier finement l’oral.</li>
+                    <li>La question éthique reste centrale: autorisations, anonymat, usage explicite, confiance.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="doc doc-item" data-tags="outils theorie">
+              <div class="doc-head">
+                <div>
+                  <h3>10. Néopass@ction</h3>
+                  <div class="source">Source: <code>concevoir-des-formations-v7_compressed_29jwb1ampok.pdf</code></div>
+                </div>
+                <label class="badge"><input type="checkbox" class="read-check" data-read-id="doc10" /> relu</label>
+              </div>
+              <p>
+                Néopass@ction est une plateforme de ressources pour la formation, centrée sur le travail réel des enseignants débutants,
+                mais utile aussi aux formateurs et aux enseignants expérimentés. Elle organise des vidéos, des témoignages, des analyses et des textes.
+              </p>
+              <div class="grid">
+                <div class="card">
+                  <h3>Trois clés d’entrée</h3>
+                  <ul>
+                    <li>Reconnaissance d’une communauté débutante.</li>
+                    <li>Lecture de la dynamique de transformation dans le temps.</li>
+                    <li>Dialogue entre normes personnelles de viabilité et normes académiques.</li>
+                  </ul>
+                </div>
+                <div class="card">
+                  <h3>Intérêt formatif</h3>
+                  <ul>
+                    <li>Se déculpabiliser sans banaliser les difficultés.</li>
+                    <li>Comparer plusieurs trajectoires pour éviter le modèle expert imposé.</li>
+                    <li>Ouvrir des controverses de métier sur les dilemmes ordinaires.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="doc doc-item" data-tags="terrain outils">
+              <div class="doc-head">
+                <div>
+                  <h3>11. Parcours hybrides du centre Alain-Savary</h3>
+                  <div class="source">Source: <code>concevoir-des-formations-v7_compressed_29jwb1ampok.pdf</code></div>
+                </div>
+                <label class="badge"><input type="checkbox" class="read-check" data-read-id="doc11" /> relu</label>
+              </div>
+              <p>
+                Le livret décrit plusieurs parcours de formation hybride: élèves perturbateurs, faire parler les élèves, prévention du décrochage,
+                coopération enseignants-animateurs, relations école-famille. Tous combinent ressources théoriques, ingénierie et supports de travail.
+              </p>
+              <div class="grid">
+                <div class="card">
+                  <h3>Exemple: élèves perturbateurs</h3>
+                  <ul>
+                    <li>On part des préoccupations réelles des enseignants, pas d’une morale abstraite.</li>
+                    <li>Le problème est pensé comme interactionnel, pas seulement externe à l’école.</li>
+                    <li>Le parcours amène l’équipe à observer, discuter et expérimenter des réponses durables.</li>
+                  </ul>
+                </div>
+                <div class="card">
+                  <h3>Le principe commun</h3>
+                  <ul>
+                    <li>Problème professionnel partagé.</li>
+                    <li>Alternance présentiel / distance.</li>
+                    <li>Usage d’outils et de traces.</li>
+                    <li>Prolongements dans le terrain réel.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="doc doc-item" data-tags="terrain outils">
+              <div class="doc-head">
+                <div>
+                  <h3>12. Documents visuels: infographie « mythe de la négociation » et référentiel illustré</h3>
+                  <div class="source">Sources visuelles: <code>le-mythe-de-la-nagociation-des-besoins--_h5gyke9dgpg.pdf</code>, <code>rafarentiel_4kgtbn8ojbs.pdf</code></div>
+                </div>
+                <label class="badge"><input type="checkbox" class="read-check" data-read-id="doc12" /> relu</label>
+              </div>
+              <div class="grid">
+                <div class="card">
+                  <h3>Infographie Charlot</h3>
+                  <ul>
+                    <li>La négociation des besoins est présentée comme un mythe.</li>
+                    <li>Former, c’est faire émerger des problèmes et accompagner leur compréhension.</li>
+                    <li>Le schéma insiste sur le rôle du formateur: problématiser, questionner, reformuler, explorer.</li>
+                  </ul>
+                </div>
+                <div class="card">
+                  <h3>Infographie du référentiel</h3>
+                  <ul>
+                    <li>Le centre met l’éthique au milieu du métier.</li>
+                    <li>Les 4 domaines sont représentés comme un cycle cohérent.</li>
+                    <li>La mission est claire: faire évoluer les pratiques professionnelles.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="outils">
+          <div class="section-header" data-toggle-section>
+            <div>
+              <h2>Boîte à outils de révision</h2>
+              <p>Quelques synthèses opérationnelles pour transformer la lecture en gestes de préparation au CAFFA.</p>
+            </div>
+            <div class="section-tag">Méthode</div>
+          </div>
+          <div class="section-body">
+            <div class="grid">
+              <div class="card">
+                <h3>Pour l’admissibilité</h3>
+                <ul>
+                  <li>Mettre en avant le parcours, les transitions, les responsabilités d’accompagnement.</li>
+                  <li>Montrer des expériences de tutorat, d’animation ou de collaboration.</li>
+                  <li>Préparer une parole structurée, réflexive et concise.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Pour l’admission</h3>
+                <ul>
+                  <li>Partir d’un problème professionnel clairement défini.</li>
+                  <li>Outiller le dispositif avec des traces: vidéo, audio, photo, verbatim, écrit.</li>
+                  <li>Prévoir des hypothèses, des régulations et des limites.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="grid">
+              <div class="card">
+                <h3>Questions à se poser systématiquement</h3>
+                <ul>
+                  <li>Quel est le problème, pour qui, à quelle échelle?</li>
+                  <li>Qu’est-ce qui relève du prescrit, du réel et du réalisé?</li>
+                  <li>Quel type de trace permet réellement d’analyser le travail?</li>
+                  <li>Quels sont les gains, les risques, les compromis?</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Règle pratique</h3>
+                <ul>
+                  <li>Si une formation peut se résumer à une recette, elle est probablement trop pauvre.</li>
+                  <li>Si un dispositif ne produit ni controverse ni mise en mots, il est probablement sous-travaillé.</li>
+                  <li>Si le formé ne peut pas réutiliser ce qu’il apprend, l’outil doit être revu.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="revise">
+          <div class="section-header" data-toggle-section>
+            <div>
+              <h2>Révision active</h2>
+              <p>Réponds mentalement, puis dévoile la réponse. L’objectif n’est pas de réciter mais de tester le niveau d’appropriation.</p>
+            </div>
+            <div class="section-tag">Auto-évaluation</div>
+          </div>
+          <div class="section-body">
+            <div class="prompt" id="quiz">
+              <details class="quiz-item">
+                <summary>1. Quelle est, selon le corpus, la bonne posture de départ pour concevoir une formation?</summary>
+                <div class="answer">Le formateur doit partir d’un problème professionnel réel, le problématiser, puis construire des tâches et des traces adaptées. Il ne s’agit pas de recueillir simplement des besoins déclarés.</div>
+              </details>
+              <details class="quiz-item">
+                <summary>2. Quels sont les trois critères ergonomiques de conception les plus importants?</summary>
+                <div class="answer">Les trois critères sont utilité, utilisabilité et acceptabilité. Ils servent à vérifier la qualité d’un dispositif autant du point de vue des formés que du formateur.</div>
+              </details>
+              <details class="quiz-item">
+                <summary>3. Quels sont les quatre domaines du référentiel du formateur?</summary>
+                <div class="answer">Les 4 domaines sont: penser-concevoir-élaborer; mettre en œuvre-animer; accompagner l’individu et le collectif; observer-analyser-évaluer.</div>
+              </details>
+              <details class="quiz-item">
+                <summary>4. Qu’est-ce qui est le plus valorisé à l’admissibilité CAFFA?</summary>
+                <div class="answer">Le jury valorise un rapport d’activité structuré, des références théoriques utilisées, une posture réflexive, la capacité au dialogue et une vraie projection dans le métier de formateur.</div>
+              </details>
+              <details class="quiz-item">
+                <summary>5. Pourquoi Bernard Charlot critique-t-il la négociation des besoins?</summary>
+                <div class="answer">La négociation des besoins est critiquée comme un mythe: elle masque les asymétries, produit de faux effets de démocratie et réduit souvent la formation à une consommation de contenus.</div>
+              </details>
+            </div>
+            <div class="tool-row">
+              <button class="tool primary" id="toggleAnswers">Afficher / masquer toutes les réponses</button>
+              <button class="tool" id="resetProgress">Réinitialiser la progression</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="sources">
+          <div class="section-header" data-toggle-section>
+            <div>
+              <h2>Sources et fichiers</h2>
+              <p>La synthèse repose sur l’ensemble des documents présents dans le dossier de travail. Les fichiers image ont été lus visuellement quand l’extraction texte ne suffisait pas.</p>
+            </div>
+            <div class="section-tag">Traçabilité</div>
+          </div>
+          <div class="section-body">
+            <div class="grid">
+              <div class="card">
+                <h3>Fichiers principaux</h3>
+                <ul>
+                  <li><code>caffa-session-2025-47401-1_3lj99jior98.pdf</code></li>
+                  <li><code>reifeirentiel-compeitences-du-formateur_3eb8wl9n85y.pdf</code></li>
+                  <li><code>concevoir-des-formations-v7_compressed_29jwb1ampok.pdf</code></li>
+                  <li><code>dial33_mythe_negociation_besoins_charlot_ej0aidqwo3q.pdf</code></li>
+                  <li><code>diapo-caffa-devenir-temps-1_compressed_yp8ebwyavv.pdf</code></li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Compléments de terrain</h3>
+                <ul>
+                  <li><code>j2-grpe-nord_est-devenir-formateur_compressed_q9ylp2aqoip.pdf</code></li>
+                  <li><code>j3-devenir-formateur-groupe-nord-est_compressed_3ys03u78nhs.pdf</code></li>
+                  <li><code>analyser-collectivement-dentretien_1tlvktj9ry5.docx</code></li>
+                  <li><code>reiponses-questionnaire-tuteur-pdf_xn1xcky74z.pdf</code></li>
+                  <li><code>verbatim-entretien-claire-et-beiatrice_1b4z9jopaj5.pdf</code></li>
+                  <li><code>le-mythe-de-la-nagociation-des-besoins--_h5gyke9dgpg.pdf</code></li>
+                  <li><code>rafarentiel_4kgtbn8ojbs.pdf</code></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="footer">
+          Cette page est pensée comme un support de révision et de mise en relation, pas comme un simple condensé. Pour le CAFFA, l’enjeu n’est pas seulement de
+          connaître les textes, mais de savoir les mobiliser pour analyser une situation, concevoir un dispositif, expliciter un choix et défendre une posture.
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const chips = Array.from(document.querySelectorAll('.chip'));
+    const docs = Array.from(document.querySelectorAll('.doc-item'));
+    const searchBox = document.getElementById('searchBox');
+    const readChecks = Array.from(document.querySelectorAll('.read-check'));
+    const progressBar = document.getElementById('progressBar');
+    const progressLabel = document.getElementById('progressLabel');
+    const totalSections = readChecks.length;
+    const sections = Array.from(document.querySelectorAll('.section'));
+    const mobileQuery = window.matchMedia('(max-width: 640px)');
+    const rapidModeSections = new Set(['synthese', 'frise', 'mode-rapide']);
+    let rapidModeEnabled = false;
+
+    function syncMobileAccordions() {
+      const mobile = mobileQuery.matches;
+      sections.forEach(section => {
+        const body = section.querySelector('.section-body');
+        if (!body) return;
+        if (mobile) {
+          const openByDefault = section.dataset.mobileOpen === 'true';
+          section.classList.toggle('mobile-collapsed', !openByDefault);
+          body.hidden = !openByDefault;
+        } else {
+          section.classList.remove('mobile-collapsed');
+          body.hidden = false;
+        }
+      });
+    }
+
+    function updateProgress() {
+      const checked = readChecks.filter(cb => cb.checked).length;
+      const pct = totalSections ? (checked / totalSections) * 100 : 0;
+      progressBar.style.width = `${pct}%`;
+      progressLabel.textContent = `${checked} / ${totalSections} sections marquées comme relues`;
+    }
+
+    function applyFilters() {
+      const active = document.querySelector('.chip.active')?.dataset.filter || 'all';
+      const q = searchBox.value.trim().toLowerCase();
+      docs.forEach(doc => {
+        const text = doc.innerText.toLowerCase();
+        const tags = doc.dataset.tags || '';
+        const matchTag = active === 'all' || tags.includes(active);
+        const matchQuery = !q || text.includes(q);
+        const sectionId = doc.closest('.section')?.id;
+        const matchesMode = !rapidModeEnabled || rapidModeSections.has(sectionId);
+        doc.classList.toggle('hidden', !(matchTag && matchQuery && matchesMode));
+      });
+      sections.forEach(section => {
+        const shouldShow = !rapidModeEnabled || rapidModeSections.has(section.id);
+        if (section.id !== 'mode-rapide') {
+          section.classList.toggle('hidden', !shouldShow);
+        }
+      });
+    }
+
+    function setRapidMode(enabled) {
+      rapidModeEnabled = enabled;
+      document.body.classList.toggle('rapid-mode', enabled);
+      document.getElementById('toggleRapidMode').textContent = enabled ? 'Quitter le mode rapide' : 'Activer le mode rapide';
+      applyFilters();
+      syncMobileAccordions();
+      if (enabled) document.getElementById('mode-rapide').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        applyFilters();
+      });
+    });
+
+    searchBox.addEventListener('input', applyFilters);
+
+    readChecks.forEach(cb => {
+      const saved = localStorage.getItem(cb.dataset.readId);
+      cb.checked = saved === '1';
+      cb.addEventListener('change', () => {
+        localStorage.setItem(cb.dataset.readId, cb.checked ? '1' : '0');
+        updateProgress();
+      });
+    });
+
+    document.getElementById('resetProgress').addEventListener('click', () => {
+      readChecks.forEach(cb => {
+        cb.checked = false;
+        localStorage.setItem(cb.dataset.readId, '0');
+      });
+      updateProgress();
+    });
+
+    document.getElementById('toggleAnswers').addEventListener('click', () => {
+      const items = Array.from(document.querySelectorAll('#quiz details'));
+      const shouldOpen = items.some(item => !item.open);
+      items.forEach(item => { item.open = shouldOpen; });
+    });
+
+    document.getElementById('toggleRapidMode').addEventListener('click', () => {
+      setRapidMode(!rapidModeEnabled);
+    });
+    document.getElementById('exitRapidMode').addEventListener('click', () => {
+      setRapidMode(false);
+      document.getElementById('mode-rapide').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.querySelectorAll('[data-toggle-section]').forEach(header => {
+      header.addEventListener('click', () => {
+        const body = header.nextElementSibling;
+        if (!body) return;
+        const section = header.closest('.section');
+        const isMobile = mobileQuery.matches;
+        if (isMobile && section) section.classList.toggle('mobile-collapsed', !body.hidden);
+        body.hidden = !body.hidden;
+      });
+    });
+
+    mobileQuery.addEventListener('change', syncMobileAccordions);
+
+    updateProgress();
+    applyFilters();
+    syncMobileAccordions();
+    setRapidMode(false);
+  </script>
+</body>
+</html>
